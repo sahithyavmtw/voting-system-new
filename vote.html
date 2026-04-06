@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>CR Voting Entry</title>
+
+<style>
+body{
+  margin:0;
+  font-family:Arial;
+  background:linear-gradient(135deg,#6366f1,#a855f7,#ec4899);
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+.box{
+  background:white;
+  padding:25px;
+  border-radius:16px;
+  width:100%;
+  max-width:420px;
+  box-shadow:0 15px 40px rgba(0,0,0,.3);
+}
+input,select,button{
+  width:100%;
+  padding:10px;
+  margin-top:10px;
+  border-radius:8px;
+  border:1px solid #ccc;
+  font-size:15px;
+}
+button{
+  background:#22c55e;
+  color:white;
+  border:none;
+  font-weight:bold;
+  cursor:pointer;
+}
+h2{
+  text-align:center;
+  color:#4f46e5;
+}
+#msg{
+  text-align:center;
+  font-weight:bold;
+  margin-top:10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+
+<h2>🧑‍🎓 Student Verification</h2>
+
+<input id="name" placeholder="Enter Name">
+<input id="roll" placeholder="Enter Roll Number">
+
+<select id="branch">
+  <option value="">Select Branch</option>
+  <option>AIML</option>
+  <option>CSE</option>
+  <option>IT</option>
+</select>
+
+<select id="section">
+  <option value="">Select Section</option>
+  <option>A</option>
+  <option>B</option>
+  <option>C</option>
+</select>
+
+<button type="button" onclick="allowVote()">Allow For Vote</button>
+
+<p id="msg"></p>
+
+</div>
+
+<script>
+function allowVote(){
+
+  const n = document.getElementById("name").value.trim();
+  const r = document.getElementById("roll").value.trim();
+  const b = document.getElementById("branch").value;
+  const s = document.getElementById("section").value;
+
+  if(!n || !r || !b || !s){
+    msg.textContent = "❌ Please fill all details first";
+    msg.style.color = "red";
+    return;
+  }
+
+  msg.textContent = "✅ Opening Voting App...";
+  msg.style.color = "green";
+
+  // optional: save details
+  localStorage.setItem("student", JSON.stringify({
+    name:n, roll:r, branch:b, section:s
+  }));
+
+  // ✅ OPEN YOUR VOTING LINK
+  window.location.href = "https://sahithyavmtw.github.io/cr-voting/";
+}
+</script>
+
+</body>
+</html>
